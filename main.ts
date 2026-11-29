@@ -64,30 +64,46 @@ function poly(pts, c) {
     }
   }
 }
-// Even-odd fill across several contours at once (glyph counters stay open).
-// Pixel-center coverage: a pixel is filled iff its center lies inside the
-// span. (The old ceil/floor rule filled pixels whose left edge was inside,
-// shifting every glyph ~0.5px right of its advance slot so small text
-// collided, and dropping sub-pixel spans entirely — e.g. the 'T' bar and
-// whole 'f' glyphs vanished at 9-10px.) A span covering no center still
-// lights the pixel nearest its midpoint, so no thin stroke ever vanishes.
+// Fill several contours together under the even-odd rule, so the holes
+// inside glyphs (counters) stay open.
+// A pixel counts as covered when its centre is inside a span. The older
+// left-edge test lit pixels whose left edge was inside, which nudged every
+// glyph about half a pixel right of the slot its advance promised — small
+// text ran together — and it threw away spans narrower than a pixel, so
+// the bar of 'T' and whole 'f' glyphs disappeared at 9-10px. When a span
+// holds no pixel centre at all, the pixel nearest the span's middle is
+// lit instead, so a hairline stroke can never vanish outright.
 function polyMulti(contours, c) {
   const [r, g, b] = hex(c);
-  let minY = 1e9, maxY = -1e9;
-  for (const pts of contours) for (const p of pts) { minY = Math.min(minY, p[1]); maxY = Math.max(maxY, p[1]); }
-  const y0 = Math.max(clip[1], Math.floor(minY)), y1 = Math.min(clip[3] - 1, Math.ceil(maxY));
-  for (let y = y0; y <= y1; y++) {
-    const yc = y + 0.5, xs = [];
-    for (const pts of contours) {
+  let top = 1e9, bottom = -1e9;
+  for (let ci = 0; ci < contours.length; ci++) {
+    const pts = contours[ci];
+    for (let pi = 0; pi < pts.length; pi++) {
+      if (pts[pi][1] < top) top = pts[pi][1];
+      if (pts[pi][1] > bottom) bottom = pts[pi][1];
+    }
+  }
+  const firstRow = Math.max(clip[1], Math.floor(top));
+  const lastRow = Math.min(clip[3] - 1, Math.ceil(bottom));
+  for (let y = firstRow; y <= lastRow; y++) {
+    const yc = y + 0.5, hits = [];
+    for (let ci = 0; ci < contours.length; ci++) {
+      const pts = contours[ci];
       for (let i = 0; i < pts.length; i++) {
-        const [x0, yy0] = pts[i], [x1, yy1] = pts[(i + 1) % pts.length];
-        if ((yy0 <= yc && yy1 > yc) || (yy1 <= yc && yy0 > yc)) xs.push(x0 + (yc - yy0) * (x1 - x0) / (yy1 - yy0));
+        const a = pts[i], b2 = pts[(i + 1) % pts.length];
+        const x0 = a[0], y0 = a[1], x1 = b2[0], y1 = b2[1];
+        if ((y0 <= yc && y1 > yc) || (y1 <= yc && y0 > yc)) hits.push(x0 + (yc - y0) * (x1 - x0) / (y1 - y0));
       }
     }
-    xs.sort((a, z) => a - z);
-    for (let k = 0; k + 1 < xs.length; k += 2) {
-      let xa = Math.max(clip[0], Math.ceil(xs[k] - 0.5)), xb = Math.min(clip[2] - 1, Math.floor(xs[k + 1] - 0.5));
-      if (xa > xb) xa = xb = Math.max(clip[0], Math.min(clip[2] - 1, Math.round((xs[k] + xs[k + 1]) / 2 - 0.5)));
+    hits.sort((p, q) => p - q);
+    for (let k = 0; k + 1 < hits.length; k += 2) {
+      const spanL = hits[k], spanR = hits[k + 1];
+      let xa = Math.max(clip[0], Math.ceil(spanL - 0.5));
+      let xb = Math.min(clip[2] - 1, Math.floor(spanR - 0.5));
+      if (xa > xb) {
+        const mid = Math.max(clip[0], Math.min(clip[2] - 1, Math.round((spanL + spanR) / 2 - 0.5)));
+        xa = mid; xb = mid;
+      }
       for (let x = xa; x <= xb; x++) setPx(x, y, r, g, b);
     }
   }
