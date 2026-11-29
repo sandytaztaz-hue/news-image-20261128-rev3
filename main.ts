@@ -65,11 +65,17 @@ function poly(pts, c) {
   }
 }
 // Even-odd fill across several contours at once (glyph counters stay open).
+// Pixel-center coverage: a pixel is filled iff its center lies inside the
+// span. (The old ceil/floor rule filled pixels whose left edge was inside,
+// shifting every glyph ~0.5px right of its advance slot so small text
+// collided, and dropping sub-pixel spans entirely — e.g. the 'T' bar and
+// whole 'f' glyphs vanished at 9-10px.) A span covering no center still
+// lights the pixel nearest its midpoint, so no thin stroke ever vanishes.
 function polyMulti(contours, c) {
   const [r, g, b] = hex(c);
   let minY = 1e9, maxY = -1e9;
   for (const pts of contours) for (const p of pts) { minY = Math.min(minY, p[1]); maxY = Math.max(maxY, p[1]); }
-  const y0 = Math.max(clip[1], Math.ceil(minY)), y1 = Math.min(clip[3] - 1, Math.floor(maxY));
+  const y0 = Math.max(clip[1], Math.floor(minY)), y1 = Math.min(clip[3] - 1, Math.ceil(maxY));
   for (let y = y0; y <= y1; y++) {
     const yc = y + 0.5, xs = [];
     for (const pts of contours) {
@@ -80,7 +86,8 @@ function polyMulti(contours, c) {
     }
     xs.sort((a, z) => a - z);
     for (let k = 0; k + 1 < xs.length; k += 2) {
-      const xa = Math.max(clip[0], Math.ceil(xs[k])), xb = Math.min(clip[2] - 1, Math.floor(xs[k + 1]));
+      let xa = Math.max(clip[0], Math.ceil(xs[k] - 0.5)), xb = Math.min(clip[2] - 1, Math.floor(xs[k + 1] - 0.5));
+      if (xa > xb) xa = xb = Math.max(clip[0], Math.min(clip[2] - 1, Math.round((xs[k] + xs[k + 1]) / 2 - 0.5)));
       for (let x = xa; x <= xb; x++) setPx(x, y, r, g, b);
     }
   }
