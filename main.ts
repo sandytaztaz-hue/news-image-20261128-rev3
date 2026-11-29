@@ -513,7 +513,7 @@ function seg(x, yBase, size, parts, color) {
 
 // 1. Top navy strip.
 rect(0, y, W, 16, NAVY);
-drawText('THE WORLD IN ONE DAY', MX + 2, y + 11.5, 10, 'bold', '#ffffff');
+drawText('THE WORLD IN ONE DAY', MX + 2, y + 11.5,14, 'bold', '#ffffff');
 drawText('40 STORIES · 12 REGIONS · 22 FIELDS · 13 DRAWN SCENES — ALL HAPPENED OR FIRST REPORTED ON SAT 28 NOV 2026', W - MX - 2, y + 11, 8.5, 'bold', '#ffffff', { align: 'right' });
 y += 16;
 // 2. Masthead.
@@ -554,24 +554,24 @@ y += 16;
   const hx = MX + 296, hw = 494;
   // Badge + status + tag.
   circle(hx + 10, hy + 15, 10, NAVY);
-  drawText('1', hx + 10, hy + 18.5, 10, 'bold', '#ffffff', { align: 'center' });
+  drawText('1', hx + 10, hy + 18.5,14, 'bold', '#ffffff', { align: 'center' });
   rect(hx + 26, hy + 7, 66, 13, STATUS.CONFIRMED);
   drawText('CONFIRMED', hx + 59, hy + 16.5, 8, 'bold', '#ffffff', { align: 'center' });
   rect(hx + 98, hy + 7, 62, 13, RED);
   drawText('LOCAL VOTE', hx + 129, hy + 16.5, 8, 'bold', '#ffffff', { align: 'center' });
-  drawText('TAIPEI · EAST ASIA · ELECTION', hx, hy + 31, 10, 'bold', RED);
+  drawText('TAIPEI · EAST ASIA · ELECTION', hx, hy + 31,14, 'bold', RED);
   const hl = wrap('KMT keeps Taipei and 11 posts; DPP doubles to 10', hw, 24, 'bold');
   hl.forEach((ln, i) => drawText(ln, hx, hy + 55 + i * 24, 24, 'bold', INK));
   drawText('22 CITIES AND COUNTIES · UNOFFICIAL COUNT', hx, hy + 92, 8.5, 'bold', GRAY, { ls: 0.5 });
   for (let i = 0; i < 22; i++) rect(hx + i * 11, hy + 98, 10, 12, i < 11 ? '#2e6fb7' : i === 11 ? '#9e9e9e' : '#2e7d32');
   rect(hx, hy + 115, 8, 8, '#2e6fb7');
-  drawText('KMT 11', hx + 12, hy + 123, 10, 'bold', INK);
-  const x2 = hx + 12 + textWidth('KMT 11', 10, 'bold') + 16;
+  drawText('KMT 11', hx + 12, hy + 123,14, 'bold', INK);
+  const x2 = hx + 12 + textWidth('KMT 11',14, 'bold') + 16;
   rect(x2, hy + 115, 8, 8, '#9e9e9e');
-  drawText('Indep. 1', x2 + 12, hy + 123, 10, 'bold', INK);
-  const x3 = x2 + 12 + textWidth('Indep. 1', 10, 'bold') + 16;
+  drawText('Indep. 1', x2 + 12, hy + 123,14, 'bold', INK);
+  const x3 = x2 + 12 + textWidth('Indep. 1',14, 'bold') + 16;
   rect(x3, hy + 115, 8, 8, '#2e7d32');
-  drawText('DPP 10 (5 in 2022)', x3 + 12, hy + 123, 10, 'bold', INK);
+  drawText('DPP 10 (5 in 2022)', x3 + 12, hy + 123,14, 'bold', INK);
   const cx0 = drawText('Chiang, KMT: 53.7%', hx, hy + 139, 13, 'bold', '#2e7d32');
   drawText('   Shen 45.7%', cx0, hy + 139, 13, 'bold', RED);
   drawText('Unofficial count. KMT keeps Taipei and New Taipei; DPP takes Taichung.', hx, hy + 153, 10, 'reg', INK);
@@ -583,7 +583,7 @@ y += 16;
   // Day in Numbers panel.
   const dx = MX + 796, dw = 208;
   rect(dx, hy, dw, hh, NAVY);
-  drawText('THE DAY IN NUMBERS', dx + 10, hy + 15, 10, 'bold', '#ffffff');
+  drawText('THE DAY IN NUMBERS', dx + 10, hy + 15,14, 'bold', '#ffffff');
   hline(dx + 10, dx + dw - 10, hy + 20, '#3a5a8a', 1);
   const nums = [
     ['1,246', 'drones Russia says it downed'],
@@ -652,7 +652,7 @@ y += 16;
     drawText(tag, x + pw - 5 - tw / 2, it + 11, 7.5, 'bold', '#ffffff', { align: 'center' });
     // Number badge, top-left of the illustration.
     circle(x + 13, it + 13, 10, NAVY);
-    drawText(String(num), x + 13, it + 16.5, 10, 'bold', '#ffffff', { align: 'center' });
+    drawText(String(num), x + 13, it + 16.5,14, 'bold', '#ffffff', { align: 'center' });
     // Dateline + status chip.
     drawText(dateline, x + 8, it + 43, 9, 'bold', RED);
     const sw = textWidth(status, 7.5, 'bold') + 8;
@@ -676,7 +676,7 @@ y += 16;
   ALSO.forEach((item, i) => {
     const col = Math.floor(i / 9), r = i % 9;
     const x = colX[col], by = y + 27 + r * 12;
-    drawText(String(14 + i), x, by, 10, 'bold', RED);
+    drawText(String(14 + i), x, by,14, 'bold', RED);
     drawText(item, x + 22, by, 10, 'reg', INK);
   });
   y += 16 + 9 * 12;
@@ -688,10 +688,10 @@ y += 16;
   rect(MX, dy, CW, 1, RED); rect(MX, dy + 31, CW, 1, RED);
   rect(MX, dy, 1, 32, RED); rect(MX + CW - 1, dy, 1, 32, RED);
   const full = 'Other days’ news, left out — Uganda Ebola trial (earlier in the week) · Black Friday (Fri 27) · US bank failure (Fri 27) · Nizhny strike (Fri 27) · Kenya cult verdict (Fri 27) · German budget (Fri 27) · MSF Gaza strike (Fri 27) · Pacific Archer (Thu 26) · COP31 collapse (Sun 22) · Spain votes (Sun 29).';
-  const lines = wrap(full, CW - 24 - textWidth('DATE CHECK  ', 9.5, 'bold'), 9.5, 'reg');
+  const lines = wrap(full, CW - 24 - textWidth('DATE CHECK  ',13.5, 'bold'), 9.5, 'reg');
   // First line carries the red label; the wrap above leaves room for it.
   drawText('DATE CHECK', MX + 8, dy + 12, 9.5, 'bold', RED);
-  const lx = MX + 8 + textWidth('DATE CHECK  ', 9.5, 'bold');
+  const lx = MX + 8 + textWidth('DATE CHECK  ',13.5, 'bold');
   drawText(lines[0] || '', lx, dy + 12, 9.5, 'reg', INK);
   drawText(lines[1] || '', MX + 8, dy + 23, 9.5, 'reg', INK);
   y += 36;
@@ -708,7 +708,7 @@ y += 16;
     fx = drawText(def, fx, fy + 9.5, 8.5, 'reg', INK) + 14;
   }
   drawText('HOW SURE', W - MX, fy + 9, 8.5, 'bold', RED, { align: 'right' });
-  const sentW = textWidth('Every story happened or was first reported on Saturday 28 November 2026 (UTC).', 9.5, 'bold')
+  const sentW = textWidth('Every story happened or was first reported on Saturday 28 November 2026 (UTC).',13.5, 'bold')
     + textWidth('   ≈ approx. time · all art drawn', 9.5, 'reg');
   seg(CX - sentW / 2, fy + 21, 9.5, [
     ['Every story happened or was first reported on Saturday 28 November 2026 (UTC).', 'bold', INK],
