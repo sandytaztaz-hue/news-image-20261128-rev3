@@ -680,7 +680,6 @@ function drawHero(): void {
   strokeLine(rx, y0, rx + rw, y0, 1, LINE); strokeLine(rx, my1, rx + rw, my1, 1, LINE);
   strokeLine(rx, y0, rx, my1, 1, LINE); strokeLine(rx + rw, y0, rx + rw, my1, 1, LINE);
   drawText(F_BOLD, 'WHERE IT HAPPENED', rx + 8, y0 + 13, 11, INK, 'l', 0.4);
-  drawText(F_REG, 'pins = picture numbers', rx + rw - 8, y0 + 13, 9, GREY, 'r');
   drawMap(rx + 8, y0 + 18, rw - 16, 84);
   const keyCols: [number, string][][] = [
     [[1, 'Taipei'], [2, 'Kunar'], [3, 'Moscow'], [4, 'Melbourne']],
